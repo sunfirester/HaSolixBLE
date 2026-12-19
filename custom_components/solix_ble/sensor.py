@@ -26,6 +26,7 @@ from SolixBLE import (
     PrimeCharger160w,
     PrimeCharger250w,
     PrimePowerBank20k,
+    S2000,
     Solarbank2,
     SolixBLEDevice,
 )
@@ -61,7 +62,7 @@ async def async_setup_entry(
     sensors: list[SolixSensorEntity] = []
 
     # Charging status sensor
-    if type(device) in [C300, C300DC]:
+    if type(device) in [C300, C300DC, S2000]:
         sensors.append(
             SolixSensorEntity(
                 device,
@@ -110,6 +111,12 @@ async def async_setup_entry(
             )
         ),
 
+    # Time remaining sensor (hours only)
+    if type(device) in [S2000]:
+        sensors.append(
+            SolixSensorEntity(device, "Remaining Time", "hours", "time_remaining"),
+        )
+
     # Battery percentage sensor
     if type(device) in [
         C300,
@@ -120,6 +127,7 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
+        S2000,
         Solarbank2,
         PrimePowerBank20k,
     ]:
@@ -158,7 +166,7 @@ async def async_setup_entry(
         )
 
     # Battery health sensor
-    if type(device) in [C300DC, C800, C1000, C1000G2, F2000, F2600]:
+    if type(device) in [C300DC, C800, C1000, C1000G2, F2000, F2600, S2000]:
         sensors.append(
             SolixSensorEntity(
                 device,
@@ -233,6 +241,7 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
+        S2000,
         Solarbank2,
         PrimePowerBank20k,
     ]:
@@ -247,7 +256,7 @@ async def async_setup_entry(
         )
 
     # Total power in sensor
-    if type(device) in [C300, C300DC, C800, C1000, F2600]:
+    if type(device) in [C300, C300DC, C800, C1000, F2600, S2000]:
         sensors.append(
             SolixSensorEntity(
                 device, "Total Power In", "W", "power_in", SensorDeviceClass.POWER
@@ -263,6 +272,7 @@ async def async_setup_entry(
         C1000G2,
         F2600,
         F3800,
+        S2000,
         Solarbank2,
         PrimeChargeBase150w,
         PrimePowerBank20k,
@@ -275,7 +285,7 @@ async def async_setup_entry(
         )
 
     # AC power in sensor
-    if type(device) in [C300, C800, C1000, C1000G2, F2000, F2600, F3800]:
+    if type(device) in [C300, C800, C1000, C1000G2, F2000, F2600, F3800, S2000]:
         sensors.append(
             SolixSensorEntity(
                 device,
@@ -287,7 +297,17 @@ async def async_setup_entry(
         )
 
     # AC power out sensor
-    if type(device) in [C300, C800, C1000, C1000G2, F2000, F2600, F3800, Solarbank2]:
+    if type(device) in [
+        C300,
+        C800,
+        C1000,
+        C1000G2,
+        F2000,
+        F2600,
+        F3800,
+        S2000,
+        Solarbank2,
+    ]:
         sensors.append(
             SolixSensorEntity(
                 device,
@@ -299,7 +319,7 @@ async def async_setup_entry(
         )
 
     # AC output on/off sensor
-    if type(device) in [C300, C800, C1000, C1000G2, F2600, F3800]:
+    if type(device) in [C300, C800, C1000, C1000G2, F2600, F3800, S2000]:
         sensors.append(
             SolixSensorEntity(
                 device,
@@ -335,6 +355,7 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
+        S2000,
         Solarbank2,
     ]:
         sensors.append(
@@ -447,6 +468,7 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
+        S2000,
         PrimeChargeBase150w,
         PrimeCharger160w,
         PrimeCharger250w,
@@ -563,6 +585,7 @@ async def async_setup_entry(
         C1000G2,
         F2600,
         F3800,
+        S2000,
         PrimeChargeBase150w,
         PrimeCharger160w,
         PrimeCharger250w,
@@ -925,6 +948,7 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
+        S2000,
         Solarbank2,
     ]:
         sensors.append(

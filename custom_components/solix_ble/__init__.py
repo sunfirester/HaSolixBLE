@@ -25,6 +25,7 @@ from SolixBLE import (
     PrimeCharger160w,
     PrimeCharger250w,
     PrimePowerBank20k,
+    S2000,
     Solarbank2,
     SolixBLEDevice,
 )
@@ -55,6 +56,8 @@ def get_power_station_class(model: Models) -> SolixBLEDevice:
         return F2600
     elif model is Models.F3800:
         return F3800
+    elif model is Models.S2000:
+        return S2000
     elif model is Models.PRIME_CHARGE_BASE_150:
         return PrimeChargeBase150w
     elif model is Models.PRIME_CHARGER_160:
