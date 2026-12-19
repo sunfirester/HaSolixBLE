@@ -91,7 +91,10 @@ class SolixBLEConfigFlow(ConfigFlow, domain=DOMAIN):
         """
 
         # Ignore non-Anker devices
-        if not any(uuid in service_info.service_uuids for uuid in UUID_IDENTIFIERS):
+        if (
+            not any(uuid in service_info.service_uuids for uuid in UUID_IDENTIFIERS)
+            and record_from_advertisement(service_info.advertisement) is None
+        ):
             _LOGGER.debug(
                 f"Active scan found '{service_info.name}' but it's not an Anker device",
             )

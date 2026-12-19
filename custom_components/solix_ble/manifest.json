@@ -18,6 +18,11 @@
         "connectable": true,
         "manufacturer_id": 65535,
         "manufacturer_data_start": [1, 244, 157, 138]
+      },
+      {
+        "connectable": true,
+        "manufacturer_id": 65535,
+        "manufacturer_data_start": [2, 0, 127, 29]
       }
     ],
     "codeowners": ["@flip-dots"],
