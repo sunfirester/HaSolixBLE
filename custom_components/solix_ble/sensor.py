@@ -468,7 +468,6 @@ async def async_setup_entry(
         F2000,
         F2600,
         F3800,
-        S2000,
         PrimeChargeBase150w,
         PrimeCharger160w,
         PrimeCharger250w,
@@ -585,7 +584,6 @@ async def async_setup_entry(
         C1000G2,
         F2600,
         F3800,
-        S2000,
         PrimeChargeBase150w,
         PrimeCharger160w,
         PrimeCharger250w,
@@ -935,6 +933,29 @@ async def async_setup_entry(
                 None,
                 "software_version",
                 state_class=None,
+            )
+        )
+
+    # Aggregate USB output power and status (S2000 combines all USB ports in aa)
+    if type(device) in [S2000]:
+        sensors.append(
+            SolixSensorEntity(
+                device,
+                "USB Power",
+                "W",
+                "usb_power",
+                SensorDeviceClass.POWER,
+            )
+        )
+        sensors.append(
+            SolixSensorEntity(
+                device,
+                "Status USB",
+                None,
+                "usb_output",
+                SensorDeviceClass.ENUM,
+                PORT_STATUS_STRINGS,
+                None,
             )
         )
 
